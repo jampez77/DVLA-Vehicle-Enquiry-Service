@@ -2,6 +2,16 @@
 
 This component provides vehicle details of a specified vehicle into and adds a sensor to [Home Assistant](https://www.home-assistant.io/) which can be used in your own automations.
 
+## DVLA is coming to Home Assistant Core
+
+The built-in DVLA integration is planned for **Home Assistant 2027.1**. It refreshes vehicle data weekly and uses a shared API key. Tax and MOT sensors in Core use state values such as `taxed` and `valid`. [Core pull request](https://github.com/home-assistant/core/pull/176149)
+
+The first Core release includes the sensor platform, in line with Home Assistant's rules for initial submissions. We plan to bring back the binary sensors and the `dvla.lookup` action in the following Core release, subject to review.
+
+**Already using this integration?** Keep it installed and leave your vehicle entries in place for now. Marketplace's **Delete and uninstall** removes those entries.
+
+We'll publish the handover steps here and in the community release notes once we've tested how to carry over existing vehicles and supported sensor entity IDs.
+
 ---
 
 [![GitHub Release][releases-shield]][releases]
@@ -15,8 +25,9 @@ Enjoying this? Help me out with a :beers: or :coffee:!
 [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/whenitworks)
 
 
-## Installation through [HACS](https://hacs.xyz/)
-You can install the **DVLA Vehicle Enquiry Service** integration by searching for it there in HA instance.
+## Installation through Marketplace or HACS
+
+Search for **DVLA Vehicle Enquiry Service** in **Settings → Marketplace**, or in [HACS](https://hacs.xyz/) on older Home Assistant versions.
 
 ## Manual Installation
 Use this route only if you do not want to use [HACS](https://hacs.xyz/) and love the pain of manually installing regular updates.
@@ -26,7 +37,7 @@ Use this route only if you do not want to use [HACS](https://hacs.xyz/) and love
 
 Before you can configure this sensor, you must register and obtain and API key at [VES API Registration](https://register-for-ves.driver-vehicle-licensing.api.gov.uk/).
 
-The API is ratelimited, this is predefined when filling in the registration form under `Estimated monthly enquiry volumes` input. The default `scan interval` is every 6 hours (21600 seconds), this translates to about `62` for `Estimated monthly enquiry volumes`. 
+The default scan interval is six hours (21,600 seconds), which gives four scheduled polls per day for a single polling schedule. When filling in `Estimated monthly enquiry volumes`, account for all configured vehicles and any additional requests.
 
 You can change this value at any time by configuring the `scan interval` for an instance. You should take the rate limiting into account when setting the `scan interval` and vice versa.
 
